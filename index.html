@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITServicePro | IT Services Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="monitor-cog"></i></div>
+            <div>
+                <h2>ITService<span>Pro</span></h2>
+                <small>IT MANAGEMENT PORTAL</small>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="catalog">
+                <i data-lucide="grid-2x2"></i>
+                <span>Service Catalog</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="tickets">
+                <i data-lucide="ticket"></i>
+                <span>Ticket Management</span>
+                <span class="nav-count" id="ticketNavCount">0</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="requests">
+                <i data-lucide="clipboard-list"></i>
+                <span>Service Requests</span>
+            </a>
+
+            <p class="menu-label">MANAGEMENT</p>
+
+            <a href="#" class="nav-link" data-page="assets">
+                <i data-lucide="laptop"></i>
+                <span>Asset Management</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="clients">
+                <i data-lucide="users"></i>
+                <span>Client Management</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="knowledge">
+                <i data-lucide="book-open"></i>
+                <span>Knowledge Base</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="reports">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reports & Analytics</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i data-lucide="headset"></i>
+                <h4>Need Help?</h4>
+                <p>Our support team is here to assist you.</p>
+                <button onclick="showPage('knowledge')">Visit Help Center</button>
+            </div>
+
+            <a href="#" class="nav-link" data-page="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" class="nav-link" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="icon-btn" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h3 id="pageTitle">Dashboard</h3>
+                    <p id="pageSubtitle">Welcome to your IT services workspace.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search anything...">
+                </div>
+
+                <button class="icon-btn" id="themeToggle" title="Toggle dark mode">
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button class="icon-btn notification-btn" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div class="profile-info">
+                        <strong id="profileName">Admin User</strong>
+                        <small id="profileRole">Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Welcome back, Admin! 👋</h2>
+                    <p>Here's what's happening with your IT services today.</p>
+                </div>
+                <button class="primary-btn" onclick="showPage('tickets')">
+                    <i data-lucide="plus"></i> Create Ticket
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tickets</span>
+                        <div class="stat-icon blue"><i data-lucide="ticket"></i></div>
+                    </div>
+                    <h2 id="totalTickets">0</h2>
+                    <p>All support tickets</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Open Tickets</span>
+                        <div class="stat-icon orange"><i data-lucide="clock"></i></div>
+                    </div>
+                    <h2 id="openTickets">0</h2>
+                    <p>Awaiting resolution</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resolved Tickets</span>
+                        <div class="stat-icon green"><i data-lucide="check-circle"></i></div>
+                    </div>
+                    <h2 id="resolvedTickets">0</h2>
+                    <p>Successfully completed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Clients</span>
+                        <div class="stat-icon purple"><i data-lucide="users"></i></div>
+                    </div>
+                    <h2 id="totalClients">0</h2>
+                    <p>Registered clients</p>
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Tickets</h3>
+                            <p>Latest support activity</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('tickets')">View All</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTicketsTable">
+                                <tr><td colspan="4">No tickets available.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Ticket Overview</h3>
+                            <p>Current ticket distribution</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-list">
+                        <div class="overview-item">
+                            <span class="dot open-dot"></span>
+                            <span>Open</span>
+                            <strong id="overviewOpen">0</strong>
+                        </div>
+                        <div class="overview-item">
+                            <span class="dot progress-dot"></span>
+                            <span>In Progress</span>
+                            <strong id="overviewProgress">0</strong>
+                        </div>
+                        <div class="overview-item">
+                            <span class="dot resolved-dot"></span>
+                            <span>Resolved</span>
+                            <strong id="overviewResolved">0</strong>
+                        </div>
+                        <div class="overview-item">
+                            <span class="dot closed-dot"></span>
+                            <span>Closed</span>
+                            <strong id="overviewClosed">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="sla-box">
+                        <div>
+                            <span>SLA Compliance</span>
+                            <strong id="slaPercentage">100%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="slaProgress"></div>
+                        </div>
+                        <small>Based on current ticket data</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="content-card activity-card">
+                <div class="card-header">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest updates across your portal</p>
+                    </div>
+                </div>
+                <div id="recentActivity">
+                    <p class="empty-state">No recent activity.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE CATALOG -->
+        <section class="page-section" id="catalog">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Service Catalog</h2>
+                    <p>Explore the IT services offered by our team.</p>
+                </div>
+            </div>
+
+            <div class="catalog-grid">
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="monitor"></i></div>
+                    <h3>Desktop Support</h3>
+                    <p>Computer troubleshooting, system maintenance and technical assistance.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹999</strong></div>
+                    <small>SLA: 24 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Desktop Support')">Request Service</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="network"></i></div>
+                    <h3>Network Services</h3>
+                    <p>Network setup, connectivity troubleshooting and infrastructure support.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹1,499</strong></div>
+                    <small>SLA: 12 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Network Services')">Request Service</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="cloud"></i></div>
+                    <h3>Cloud Services</h3>
+                    <p>Cloud configuration, storage management and deployment support.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹2,499</strong></div>
+                    <small>SLA: 24 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Cloud Services')">Request Service</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>Cybersecurity</h3>
+                    <p>Security assessments, endpoint protection and vulnerability support.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹2,999</strong></div>
+                    <small>SLA: 8 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Cybersecurity')">Request Service</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="smartphone"></i></div>
+                    <h3>Mobile Device Management</h3>
+                    <p>Mobile device configuration, security and device administration.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹1,199</strong></div>
+                    <small>SLA: 24 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Mobile Device Management')">Request Service</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="database-backup"></i></div>
+                    <h3>Data Backup & Recovery</h3>
+                    <p>Data backup planning, recovery assistance and storage solutions.</p>
+                    <div class="service-meta"><span>Starting at</span><strong>₹1,999</strong></div>
+                    <small>SLA: 12 Hours</small>
+                    <button class="primary-btn full-btn" onclick="openServiceRequest('Data Backup & Recovery')">Request Service</button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- TICKET MANAGEMENT -->
+        <section class="page-section" id="tickets">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Ticket Management</h2>
+                    <p>Create and track customer support tickets.</p>
+                </div>
+                <button class="primary-btn" id="addTicketBtn">
+                    <i data-lucide="plus"></i> New Ticket
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="ticketSearch" placeholder="Search tickets...">
+
+                <select id="ticketStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>On Hold</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+                </select>
+
+                <select id="ticketPriorityFilter">
+                    <option value="">All Priorities</option>
+                    <option>Critical</option>
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                    <option>Informational</option>
+                </select>
+            </div>
+
+            <div class="content-card table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Client</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Assigned To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTable">
+                            <tr><td colspan="8">No tickets found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE REQUESTS -->
+        <section class="page-section" id="requests">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Service Requests</h2>
+                    <p>Manage and track requested IT services.</p>
+                </div>
+                <button class="primary-btn" id="addRequestBtn">
+                    <i data-lucide="plus"></i> New Request
+                </button>
+            </div>
+
+            <div class="content-card table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Service</th>
+                                <th>Requested By</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTable">
+                            <tr><td colspan="7">No service requests found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ASSET MANAGEMENT -->
+        <section class="page-section" id="assets">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Asset Management</h2>
+                    <p>Monitor and manage IT hardware and software assets.</p>
+                </div>
+                <button class="primary-btn" id="addAssetBtn">
+                    <i data-lucide="plus"></i> Add Asset
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Assets</span>
+                    <h2 id="totalAssets">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Available</span>
+                    <h2 id="availableAssets">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Assigned</span>
+                    <h2 id="assignedAssets">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Maintenance</span>
+                    <h2 id="maintenanceAssets">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset ID</th>
+                                <th>Asset Name</th>
+                                <th>Category</th>
+                                <th>Serial Number</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assetsTable">
+                            <tr><td colspan="7">No assets available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CLIENT MANAGEMENT -->
+        <section class="page-section" id="clients">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Client Management</h2>
+                    <p>Manage client information and service history.</p>
+                </div>
+                <button class="primary-btn" id="addClientBtn">
+                    <i data-lucide="user-plus"></i> Add Client
+                </button>
+            </div>
+
+            <div class="content-card table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Client ID</th>
+                                <th>Client Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Services</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTable">
+                            <tr><td colspan="7">No clients available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- KNOWLEDGE BASE -->
+        <section class="page-section" id="knowledge">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Knowledge Base</h2>
+                    <p>Find solutions and helpful technical guides.</p>
+                </div>
+                <button class="primary-btn" id="addArticleBtn">
+                    <i data-lucide="plus"></i> Add Article
+                </button>
+            </div>
+
+            <div class="knowledge-search">
+                <i data-lucide="search"></i>
+                <input type="text" id="articleSearch" placeholder="Search articles and solutions...">
+            </div>
+
+            <div class="knowledge-grid" id="knowledgeGrid">
+
+                <article class="knowledge-card">
+                    <div class="article-icon"><i data-lucide="wifi"></i></div>
+                    <span class="article-category">Network</span>
+                    <h3>How to Troubleshoot Network Connectivity</h3>
+                    <p>Learn basic steps to identify and resolve common network connection problems.</p>
+                    <button class="text-btn" onclick="showArticle('Network Connectivity Troubleshooting','Check your network connection, verify Wi-Fi settings, restart your router if appropriate, and contact your IT support team if the issue continues.')">Read Article →</button>
+                </article>
+
+                <article class="knowledge-card">
+                    <div class="article-icon"><i data-lucide="shield-check"></i></div>
+                    <span class="article-category">Security</span>
+                    <h3>Best Practices for Password Security</h3>
+                    <p>Understand how to create strong passwords and protect your accounts.</p>
+                    <button class="text-btn" onclick="showArticle('Password Security','Use unique passwords for different accounts, enable multi-factor authentication, and never share your login credentials.')">Read Article →</button>
+                </article>
+
+                <article class="knowledge-card">
+                    <div class="article-icon"><i data-lucide="database"></i></div>
+                    <span class="article-category">Data</span>
+                    <h3>Understanding Data Backup and Recovery</h3>
+                    <p>Learn why regular backups are important and how recovery works.</p>
+                    <button class="text-btn" onclick="showArticle('Data Backup and Recovery','Maintain regular backups, verify that backup files are accessible, and follow your organization’s recovery procedure when data is unavailable.')">Read Article →</button>
+                </article>
+
+                <article class="knowledge-card">
+                    <div class="article-icon"><i data-lucide="monitor"></i></div>
+                    <span class="article-category">Desktop</span>
+                    <h3>Basic Computer Maintenance</h3>
+                    <p>Simple maintenance practices to keep your computer working properly.</p>
+                    <button class="text-btn" onclick="showArticle('Computer Maintenance','Keep your operating system updated, use approved security software, maintain sufficient storage, and report unusual system behavior.')">Read Article →</button>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- REPORTS & ANALYTICS -->
+        <section class="page-section" id="reports">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Reports & Analytics</h2>
+                    <p>Analyze ticket performance and IT service delivery.</p>
+                </div>
+                <div class="button-group">
+                    <button class="secondary-btn" id="exportCSV">
+                        <i data-lucide="file-spreadsheet"></i> Export CSV
+                    </button>
+                    <button class="primary-btn" id="printReport">
+                        <i data-lucide="download"></i> Print Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Tickets</span>
+                    <h2 id="reportTotal">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Resolution Rate</span>
+                    <h2 id="resolutionRate">0%</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Open Tickets</span>
+                    <h2 id="reportOpen">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>SLA Compliance</span>
+                    <h2 id="reportSLA">100%</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Ticket Status Distribution</h3>
+                    </div>
+                    <div id="statusChart" class="chart-container"></div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Priority Distribution</h3>
+                    </div>
+                    <div id="priorityChart" class="chart-container"></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="page-section" id="settings">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your portal preferences.</p>
+                </div>
+            </div>
+
+            <div class="content-card settings-card">
+                <h3>Account Settings</h3>
+                <form id="profileForm">
+                    <label>Display Name</label>
+                    <input type="text" id="settingName" placeholder="Enter your name">
+
+                    <label>Email Address</label>
+                    <input type="email" id="settingEmail" placeholder="Enter email">
+
+                    <label>Role</label>
+                    <select id="settingRole">
+                        <option>Admin</option>
+                        <option>Technician</option>
+                        <option>Client</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <div class="content-card settings-card">
+                <h3>Appearance</h3>
+                <p>Switch between light and dark themes.</p>
+                <button class="secondary-btn" id="settingsThemeToggle">Toggle Theme</button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- LOGIN / REGISTER -->
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <i data-lucide="monitor-cog"></i>
+            <h2>ITService<span>Pro</span></h2>
+        </div>
+
+        <p class="auth-subtitle" id="authSubtitle">Sign in to your account</p>
+
+        <form id="authForm">
+
+            <div id="registerNameGroup" class="hidden">
+                <label>Full Name</label>
+                <input type="text" id="authName" placeholder="Enter your full name">
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" id="authEmail" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="authPassword" placeholder="Enter your password" required>
+
+            <div id="registerRoleGroup" class="hidden">
+                <label>Register As</label>
+                <select id="authRole">
+                    <option value="Client">Client</option>
+                    <option value="Technician">Technician</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn" id="authSubmit">Login</button>
+
+        </form>
+
+        <p class="auth-switch">
+            <span id="authSwitchText">Don't have an account?</span>
+            <button id="authSwitchBtn" type="button">Register</button>
+        </p>
+
+        <small class="demo-note">Demo portal · Frontend authentication</small>
+
+    </div>
+</div>
+
+
+<!-- GENERAL MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Item</h2>
+                <p id="modalSubtitle">Enter the required information.</p>
+            </div>
+            <button class="icon-btn" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="modalForm">
+            <div id="modalFields" class="form-grid"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveModal">Save Details</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="articleOverlay">
+    <div class="modal-card article-modal">
+        <div class="modal-header">
+            <h2 id="articleTitle">Article</h2>
+            <button class="icon-btn" onclick="closeArticle()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div id="articleContent"></div>
+        <button class="primary-btn" onclick="closeArticle()">Close</button>
+    </div>
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Success!</span>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
